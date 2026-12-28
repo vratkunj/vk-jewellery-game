@@ -62,9 +62,7 @@
     background:radial-gradient(circle at 32% 28%,#fff0b3,#e9c65a 55%,#b8860b);border:1.5px solid #fff3cf}
   .purse.pop{animation:pop .45s ease}
   @keyframes pop{40%{transform:scale(1.09)}}
-  .soundbtn{background:#fff;border:1px solid var(--line);color:var(--maroon);border-radius:999px;
-    padding:5px 10px;font-weight:700;font-size:12px;min-height:32px;box-shadow:0 4px 14px rgba(109,18,32,.08)}
-
+  
   /* ---------- game picker ---------- */
   .picker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 16px}
   .pick{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 10px 13px;
@@ -229,7 +227,7 @@
        Play, win golden coins, and beat your score!</p>
     <div class="pursebar">
       <div class="purse" id="purse"><span class="coin">₹</span> My Coins: <span id="coins">0</span> coins</div>
-      <button class="soundbtn" id="soundBtn" aria-label="Mute or unmute music">🔊 Mute</button>
+      
     </div>
   </section>
 
@@ -430,11 +428,6 @@ function addCoins(n, el){
       'Hello VK Jewellers! I played your Jewellery Game and won ' + coins + ' coins ho gaye!');
   if(el) sparkleBurst(el, 18);
 }
-document.getElementById('soundBtn').addEventListener('click', function(){
-  soundOn = !soundOn;
-  this.textContent = soundOn ? '🔊 Mute' : '🔇 Unmute'; if(window.__music){__music.muted=!soundOn; if(soundOn) __music.play().catch(function(){});}
-  if(soundOn) chime(true);
-});
 
 /* ================= Choose a game ================= */
 document.getElementById('pick-memory').innerHTML =
@@ -948,5 +941,5 @@ document.getElementById('sSurprise').addEventListener('click', function(){
 renderOpts();
 renderStage();
 </script>
-<audio id="bgMusic" src="music.mp3" autoplay loop preload="auto"></audio><script>window.__music=document.getElementById('bgMusic');__music.volume=.25;var __blocked=false;function __btn(t){document.getElementById('soundBtn').textContent=t}function __play(){var p=__music.play();if(p)p.then(function(){__blocked=false;__btn('🔊 Mute')}).catch(function(){__blocked=true;__btn('🔇 Unmute')})}__play();document.addEventListener('pointerdown',function(e){if(__blocked&&e.target.id!=='soundBtn'){soundOn=true;__play()}},true);</script></body>
+<audio id="bgMusic" src="music.mp3" autoplay loop preload="auto"></audio><script>window.__music=document.getElementById('bgMusic');__music.volume=.25;var __blocked=false;function __play(){var p=__music.play();if(p)p.then(function(){__blocked=false}).catch(function(){__blocked=true})}__play();document.addEventListener('pointerdown',function(e){if(__blocked){soundOn=true;__play()}},true);</script></body>
 </html>
