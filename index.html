@@ -382,8 +382,8 @@ function thaaliSVG(){
 }
 
 /* ================= potli + awaaz ================= */
-var coins = 0, soundOn = true, audioCtx = null;
-function beep(freq, dur, delay){
+var coins = 0, soundOn = false, audioCtx = null;
+function beep(freq, dur, delay){ return;
   if(!soundOn) return;
   try{
     if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -941,5 +941,5 @@ document.getElementById('sSurprise').addEventListener('click', function(){
 renderOpts();
 renderStage();
 </script>
-<audio id="bgMusic" src="music.mp3" autoplay loop preload="auto"></audio><script>window.__music=document.getElementById('bgMusic');__music.volume=.25;var __blocked=false;function __play(){var p=__music.play();if(p)p.then(function(){__blocked=false}).catch(function(){__blocked=true})}__play();document.addEventListener('pointerdown',function(e){if(__blocked){soundOn=true;__play()}},true);</script></body>
+</body>
 </html>
